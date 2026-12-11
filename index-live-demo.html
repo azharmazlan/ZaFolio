@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuih Semang | Kuih tradisional, dibuat segar</title>
+<meta name="description" content="Tempah Kuih Semang Gula dan Kuih Semang Nisan. Gula RM5.00, Nisan RM6.00 sebekas, dibuat segar mengikut tempahan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F7F2E8;--brown:#3B2A20;--beige:#E8DCC8;--green:#6B7F5E;--green-d:#566849;--white:#fff;--muted:#7A6A5D;--line:#DDD0BA;--err:#A33A2B}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--cream);color:var(--brown);font:16px/1.65 'Instrument Sans',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;line-height:1.15;letter-spacing:-.01em}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(247,242,232,.96);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:600;text-decoration:none;letter-spacing:.02em}
+.nav nav{display:flex;gap:28px;font-size:.95rem}
+.nav nav a{text-decoration:none;color:var(--muted)}
+.nav nav a:hover{color:var(--brown)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:4px;border:1px solid var(--green);background:var(--green);color:#fff;font:600 1rem 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--green-d)}
+.btn.ghost{background:transparent;color:var(--brown);border-color:var(--brown)}
+.btn.ghost:hover{background:var(--brown);color:var(--cream)}
+.btn:disabled{opacity:.6;cursor:wait}
+/* hero */
+.hero{padding:64px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(3rem,7vw,5.6rem);letter-spacing:.01em}
+.hero p.tag{font-family:'Fraunces',serif;font-size:1.35rem;color:var(--green-d);margin:18px 0 12px}
+.hero p.sub{max-width:44ch;color:var(--muted)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero-img{aspect-ratio:4/5;border-radius:200px 200px 6px 6px;overflow:hidden;background:var(--beige)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+/* placeholder bila gambar tiada */
+.ph{display:grid;place-items:center;width:100%;height:100%;background:var(--beige);color:var(--muted);font-size:.85rem;text-align:center;padding:12px}
+/* sections */
+section{padding:80px 0}
+.head{max-width:560px;margin-bottom:40px}
+.head h2{font-size:clamp(2rem,4vw,2.8rem)}
+.head p{color:var(--muted);margin-top:10px}
+.band{background:var(--beige)}
+/* products */
+.products{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.gallery{overflow:hidden;background:var(--beige);position:relative}
+.track{display:flex;gap:6px;width:max-content;animation:slide 40s linear infinite}
+.gallery:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.track button{all:unset;cursor:zoom-in;width:240px;height:240px;flex:none}
+.track img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:28px;display:flex;flex-direction:column;gap:16px;flex:1}
+.card h3{font-size:1.7rem}
+.price{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.price b{font:600 1.6rem 'Fraunces',serif}
+.price span{color:var(--muted)}
+.card dl{display:grid;grid-template-columns:96px 1fr;gap:6px 12px;font-size:.95rem}
+.card dt{color:var(--muted)}
+.card dd{margin:0}
+.dots{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dot{display:inline-flex;align-items:center;gap:6px}
+.dot i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.card .btn{margin-top:auto}
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(30,20,14,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.lb.on{display:flex}
+.lb img{max-height:86vh;max-width:100%;border-radius:4px}
+.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:1.5rem;cursor:pointer}
+.lb .x{top:16px;right:16px}.lb .p{left:12px}.lb .n{right:12px}
+/* form */
+.formbox{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:40px;display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:start}
+form{display:grid;gap:20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label,.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
+label small,.lab small{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--line);border-radius:4px;background:var(--cream);color:var(--brown);font:inherit}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);border-color:var(--green);background:#fff}
+.invalid{border-color:var(--err)!important}
+.msg{color:var(--err);font-size:.85rem;margin-top:4px;display:none}
+.show{display:block}
+.mix{display:grid;gap:10px;background:var(--cream);border:1px solid var(--line);border-radius:4px;padding:14px}
+.mix .r{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:4px;font-size:1.2rem;cursor:pointer;color:var(--brown)}
+.step button:hover{border-color:var(--green)}
+.step output{min-width:24px;text-align:center;font-weight:600}
+.mixnote{font-size:.9rem;color:var(--muted)}
+.mixnote.ok{color:var(--green-d)}
+.bx{background:var(--cream);border:1px solid var(--line);border-radius:4px;padding:14px;margin-bottom:10px}
+.bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.rm{all:unset;cursor:pointer;color:var(--err);font-size:.88rem;padding:8px;text-decoration:underline}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:#fff;border-radius:4px;font:inherit;cursor:pointer;color:var(--brown)}
+.chip i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.chip.on{border-color:var(--green);background:#EEF2E9;font-weight:600;box-shadow:inset 0 0 0 1px var(--green)}
+.bx .mixnote{margin-top:10px}
+#sV{white-space:pre-line}
+.cb{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--cream);border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin-bottom:10px;flex-wrap:wrap}
+.cb.on{border-color:var(--green);background:#EEF2E9}
+.cb .nm{display:flex;flex-direction:column;gap:2px}
+.cb .sw{display:flex;gap:6px;align-items:center}
+.cb .sw i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.cb small{color:var(--muted)}
+.sum{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:24px;position:sticky;top:88px}
+.sum h3{font-size:1.25rem;margin-bottom:14px}
+.sum .l{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.sum .l span:first-child{color:var(--muted)}
+.sum .l span:last-child{text-align:right}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.total b{font:600 1.9rem 'Fraunces',serif}
+.sum p{font-size:.85rem;color:var(--muted);margin-top:12px}
+.hp{position:absolute;left:-9999px}
+/* success */
+.done{display:none;text-align:center;padding:48px 20px;max-width:520px;margin:auto}
+.done.on{display:block}
+.done h3{font-size:2rem;margin-bottom:10px}
+.done .id{display:inline-block;margin:18px 0;padding:10px 20px;border:1px dashed var(--green);border-radius:4px;font:600 1.2rem 'Instrument Sans';letter-spacing:.05em;color:var(--green-d)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--brown);color:#fff;padding:14px 22px;border-radius:4px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;font-size:.95rem}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:var(--err)}
+footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){
+ .hero .wrap,.products,.formbox{grid-template-columns:1fr}
+ .hero{padding:36px 0 56px}.hero-img{max-width:420px;aspect-ratio:1/1;border-radius:140px 140px 6px 6px}
+ .formbox{padding:24px 18px;gap:28px}.sum{position:static}
+ section{padding:56px 0}.nav nav{gap:18px}
+}
+@media(max-width:560px){.row{grid-template-columns:1fr}.nav nav a:first-child{display:none}.cta .btn{flex:1}.track button{width:200px;height:200px}.card .body{padding:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none;overflow-x:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#atas">Kuih Semang</a>
+  <nav><a href="#produk">Produk</a><a href="#tempah">Tempah</a></nav>
+</div></header>
+
+<main id="atas">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>KUIH SEMANG</h1>
+    <p class="tag">Kuih tradisional, dibuat segar untuk  anda.</p>
+    <p class="sub">Lembut, manis secukup rasa dan disediakan mengikut tempahan. Pilih warna kegemaran anda, kami uruskan selebihnya.</p>
+    <div class="cta">
+      <a class="btn" href="#tempah">Tempah Sekarang</a>
+      <a class="btn ghost" href="#produk">Lihat Produk</a>
+    </div>
+  </div>
+  <div class="hero-img"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1000&q=85" alt="Gambar makanan pencuci mulut"></div>
+</div></div>
+
+<section id="produk" class="band"><div class="wrap">
+  <div class="head"><h2>Produk kami</h2><p>Dua pilihan, dibuat segar mengikut tempahan.</p></div>
+  <div class="products">
+    <article class="card" id="card-biasa">
+      <div class="gallery" aria-label="Galeri Kuih Semang Gula"></div>
+      <div class="body">
+        <h3>Kuih Semang Gula</h3>
+        <div class="price"><b>RM5.00</b><span>/ bekas</span></div>
+        <dl>
+          <dt>Kuantiti</dt><dd>6 biji setiap bekas</dd>
+          <dt>Warna</dt><dd class="dots"><span class="dot"><i style="background:#E9A3B4"></i>Merah jambu</span><span class="dot"><i style="background:#8FB07A"></i>Hijau</span><span class="dot"><i style="background:#E8CB5B"></i>Kuning</span></dd>
+          <dt>Kombinasi</dt><dd>Setiap bekas 2 warna (3 + 3 biji). Boleh tempah banyak bekas dengan kombinasi berlainan.</dd>
+          <dt>Ramuan</dt><dd>Tepung beras, santan, gula, pandan, garam dan pewarna makanan.</dd>
+        </dl>
+        <a class="btn" href="#tempah" data-pick="Kuih Semang Gula">Tempah produk ini</a>
+      </div>
+    </article>
+    <article class="card" id="card-nisan">
+      <div class="gallery" aria-label="Galeri Kuih Semang Nisan"></div>
+      <div class="body">
+        <h3>Kuih Semang Nisan</h3>
+        <div class="price"><b>RM6.00</b><span>/ bekas</span></div>
+        <dl>
+          <dt>Kuantiti</dt><dd>5 biji setiap bekas</dd>
+          <dt>Variasi</dt><dd>Satu pilihan sahaja</dd>
+          <dt>Ramuan</dt><dd>Tepung beras, santan, gula nisan, garam dan daun pandan.</dd>
+        </dl>
+        <a class="btn" href="#tempah" data-pick="Kuih Semang Nisan">Tempah produk ini</a>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section id="tempah"><div class="wrap">
+  <div class="head"><h2>Borang tempahan</h2><p>Isi maklumat di bawah. Kami akan menghubungi anda untuk pengesahan.</p></div>
+  <div class="formbox" id="formbox">
+    <form id="f" novalidate autocomplete="on">
+      <div class="row">
+        <div><label for="name">Nama penuh</label><input id="name" name="name" autocomplete="name" required><div class="msg">Sila isi nama penuh.</div></div>
+        <div><label for="phone">Nombor telefon</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="012-3456789" required><div class="msg">Masukkan nombor telefon yang sah.</div></div>
+      </div>
+      <div class="row">
+        <div><label for="date">Tarikh tempahan <small>(tarikh diperlukan)</small></label><input id="date" name="date" type="date" required><div class="msg">Pilih tarikh hari ini atau selepasnya.</div></div>
+        <div><label for="product">Produk</label>
+          <select id="product" name="product" required>
+            <option value="">Pilih produk</option>
+            <option>Kuih Semang Gula</option>
+            <option>Kuih Semang Nisan</option>
+          </select><div class="msg">Sila pilih produk.</div></div>
+      </div>
+      <div id="variantBox" style="display:none">
+        <div class="lab">Kombinasi warna <small>(setiap bekas 2 warna, 3 + 3 = 6 biji)</small></div>
+        <div id="combos"></div>
+        <div class="mixnote" id="comboNote"></div>
+        <div class="msg" id="mixmsg">Tambah sekurang-kurangnya 1 bekas pada mana-mana kombinasi.</div>
+      </div>
+      <div id="nisanBox" style="display:none"><div class="lab">Variasi</div><input value="Nisan (5 biji)" disabled></div>
+      <div id="qtyBox"><label for="qty">Kuantiti <small>(bilangan bekas)</small></label>
+        <div class="step"><button type="button" data-q="-1" aria-label="Kurang">&minus;</button><input id="qty" name="qty" type="number" min="1" max="100" value="1" inputmode="numeric" style="width:96px;text-align:center"><button type="button" data-q="1" aria-label="Tambah">+</button></div>
+        <div class="msg">Kuantiti minimum 1 bekas.</div></div>
+      <div><label for="address">Alamat penerima</label><textarea id="address" name="address" autocomplete="street-address" required></textarea><div class="msg">Sila isi alamat penerima.</div></div>
+      <div><label for="note">Catatan tambahan <small>(pilihan)</small></label><textarea id="note" name="note" placeholder="Contoh: masa penghantaran"></textarea></div>
+      <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" id="submit" type="submit">Hantar tempahan</button>
+    </form>
+    <aside class="sum" aria-live="polite">
+      <h3>Ringkasan</h3>
+      <div class="l"><span>Produk</span><span id="sP">-</span></div>
+      <div class="l"><span>Variasi</span><span id="sV">-</span></div>
+      <div class="l"><span>Bekas</span><span id="sQ">1</span></div>
+      <div class="l"><span>Harga sebekas</span><span id="sU">-</span></div>
+      <div class="total"><span>Jumlah</span><b id="sT">RM0.00</b></div>
+      <p>Bayaran diatur bersama kami selepas tempahan disahkan.</p>
+    </aside>
+  </div>
+  <div class="done" id="done">
+    <h3>Tempahan diterima</h3>
+    <p>Terima kasih. Simpan ID tempahan ini untuk rujukan.</p>
+    <div class="id" id="doneId"></div>
+    <p id="doneTotal" style="margin-bottom:22px"></p>
+    <button class="btn ghost" id="again" type="button">Buat tempahan lain</button>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Kuih Semang</span><span>Dibuat segar mengikut tempahan</span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Paparan gambar"><button class="x" aria-label="Tutup">&times;</button><button class="p" aria-label="Sebelumnya">&#8249;</button><img alt=""><button class="n" aria-label="Seterusnya">&#8250;</button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== TETAPAN: ubah di sini ===== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbyjoLwCD8gu500HbsAfFd5uloh0wyfFwe4Pi8B8OiayC9y06aWfyULjiIOakzHClrvx/exec';
+const IMAGES = {
+  // Tambah seberapa banyak gambar yang anda mahu. Letak fail dalam folder images/
+  'Kuih Semang Gula': [
+    'https://images.unsplash.com/photo-1551024506-0cef534e0628?auto=format&fit=crop&w=700&q=85',
+    'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=85',
+    'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=85',
+    'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=85'
+  ],
+  'Kuih Semang Nisan': [
+    'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=85',
+    'https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=700&q=85',
+    'https://images.unsplash.com/photo-1551024506-0cef534e0628?auto=format&fit=crop&w=700&q=85',
+    'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=85'
+  ]
+};
+/* ================================== */
+const $ = s => document.querySelector(s), PRICES = {'Kuih Semang Gula':5,'Kuih Semang Nisan':6};
+const COLORS = [['Merah jambu','#E9A3B4'],['Hijau','#8FB07A'],['Kuning','#E8CB5B']];
+let combos = [0,0,0];   // bilangan bekas bagi setiap kombinasi 2 warna
+let lbList = [], lbIdx = 0;
+
+/* Galeri auto-gelongsor kanan ke kiri */
+function buildGallery(el, list){
+  const items = list.map((src,i)=>`<button type="button" data-i="${i}" aria-label="Besarkan gambar ${i+1}"><img src="${src}" alt="" loading="lazy" onerror="this.outerHTML='<div class=ph>Tambah ${src}</div>'"></button>`).join('');
+  const reps = Math.max(2, Math.ceil(8 / list.length) * 2);   // sentiasa genap supaya gelung lancar
+  el.innerHTML = `<div class="track">${items.repeat(reps)}</div>`;
+  el.querySelector('.track').style.animationDuration = Math.max(30, list.length * reps * 4) + 's';
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    lbList = list; lbIdx = +b.dataset.i; openLb();
+  });
+}
+buildGallery($('#card-biasa .gallery'), IMAGES['Kuih Semang Gula']);
+buildGallery($('#card-nisan .gallery'), IMAGES['Kuih Semang Nisan']);
+
+function openLb(){ const im=$('#lb img'); im.src=lbList[lbIdx]; im.onerror=()=>{im.removeAttribute('src')}; $('#lb').classList.add('on'); }
+function stepLb(d){ lbIdx=(lbIdx+d+lbList.length)%lbList.length; openLb(); }
+$('#lb .x').onclick=()=>$('#lb').classList.remove('on');
+$('#lb .p').onclick=()=>stepLb(-1); $('#lb .n').onclick=()=>stepLb(1);
+$('#lb').onclick=e=>{ if(e.target.id==='lb') e.currentTarget.classList.remove('on'); };
+document.addEventListener('keydown',e=>{ if(!$('#lb').classList.contains('on'))return;
+  if(e.key==='Escape')$('#lb').classList.remove('on'); if(e.key==='ArrowLeft')stepLb(-1); if(e.key==='ArrowRight')stepLb(1); });
+
+/* Borang */
+const f = $('#f'), product = $('#product'), qty = $('#qty');
+$('#date').min = new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+
+const isBiasa=()=>product.value==='Kuih Semang Gula';
+const hex=n=>COLORS.find(c=>c[0]===n)[1];
+const COMBOS=[['Merah jambu','Kuning'],['Merah jambu','Hijau'],['Hijau','Kuning']];
+const comboName=c=>c.join(' + ');
+const totalBoxes=()=>combos.reduce((a,b)=>a+b,0);
+const allText=()=>COMBOS.map((c,i)=>combos[i]?`${c[0]} 3 + ${c[1]} 3 (${combos[i]} bekas)`:'').filter(Boolean).join(' | ');
+const qtyVal=()=>isBiasa()?totalBoxes():Math.max(0,parseInt(qty.value,10)||0);
+$('#combos').innerHTML=COMBOS.map((c,i)=>`<div class="cb" id="cb${i}"><div class="nm"><span class="sw"><i style="background:${hex(c[0])}"></i><i style="background:${hex(c[1])}"></i><b>${comboName(c)}</b></span><small>3 + 3 biji, 6 biji sebekas</small></div><div class="step"><button type="button" data-cb="${i}" data-d="-1" aria-label="Kurang ${comboName(c)}">&minus;</button><output id="cn${i}">0</output><button type="button" data-cb="${i}" data-d="1" aria-label="Tambah ${comboName(c)}">+</button></div></div>`).join('');
+$('#combos').addEventListener('click',e=>{
+  const b=e.target.closest('[data-cb]'); if(!b) return;
+  const i=+b.dataset.cb, d=+b.dataset.d;
+  if(d>0&&totalBoxes()>=100) return toast('Maksimum 100 bekas sekali tempahan.',true);
+  if(d<0&&combos[i]<=0) return;
+  combos[i]+=d; render();
+});
+function render(){
+  const p=product.value, q=qtyVal();
+  $('#variantBox').style.display=isBiasa()?'':'none';
+  $('#nisanBox').style.display=p==='Kuih Semang Nisan'?'':'none';
+  $('#qtyBox').style.display=isBiasa()?'none':'';
+  COMBOS.forEach((c,i)=>{ $('#cn'+i).textContent=combos[i]; $('#cb'+i).classList.toggle('on',combos[i]>0); });
+  const t=totalBoxes();
+  $('#comboNote').textContent=t?`Jumlah ${t} bekas (${t*6} biji)`:'Belum ada bekas dipilih.';
+  $('#comboNote').className='mixnote'+(t?' ok':'');
+  $('#sP').textContent=p||'-';
+  $('#sV').textContent=isBiasa()?(t?COMBOS.map((c,i)=>combos[i]?`${comboName(c)}: ${combos[i]} bekas (${combos[i]*6} biji)`:'').filter(Boolean).join('\n'):'-'):p?'Nisan (5 biji)':'-';
+  $('#sQ').textContent=q;
+  const u=PRICES[p]||0; $('#sU').textContent=p?'RM'+u.toFixed(2):'-'; $('#sT').textContent='RM'+(q*u).toFixed(2);
+}
+product.addEventListener('change',render); qty.addEventListener('input',render);
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ qty.value=Math.min(100,Math.max(1,(parseInt(qty.value,10)||1)+ +b.dataset.q)); render(); });
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{ product.value=a.dataset.pick; render(); }));
+render();
+
+function toast(t, err){ const el=$('#toast'); el.textContent=t; el.className='toast on'+(err?' err':''); clearTimeout(toast.t); toast.t=setTimeout(()=>el.className='toast',4500); }
+function flag(el, bad){ el.classList.toggle('invalid',bad); let w=el.parentNode; while(w && !w.querySelector(':scope > .msg')) w=w.parentNode; const m=w&&w.querySelector(':scope > .msg'); if(m) m.classList.toggle('show',bad); return bad; }
+
+function validate(){
+  let bad = false, first = null;
+  const chk = (el, cond) => { if(flag(el, !cond)){ bad = true; first = first || el; } };
+  chk($('#name'), $('#name').value.trim().length>=2);
+  chk($('#phone'), /^[0-9+\-\s]{9,15}$/.test($('#phone').value.trim()));
+  chk($('#date'), !!$('#date').value && $('#date').value >= $('#date').min);
+  chk(product, !!product.value);
+  const q = parseInt(qty.value,10); chk(qty, q>=1 && q<=100);
+  chk($('#address'), $('#address').value.trim().length>=5);
+  if(isBiasa()){ const badMix = totalBoxes()<1; $('#mixmsg').classList.toggle('show',badMix); if(badMix){bad=true; first=first||$('#combos');} }
+  if(first) first.scrollIntoView({behavior:'smooth',block:'center'});
+  return !bad;
+}
+
+f.addEventListener('submit', async e=>{
+  e.preventDefault();
+  if($('#website').value) return;            // perangkap bot
+  if(!validate()){ toast('Sila lengkapkan maklumat yang ditanda.', true); return; }
+  if(API_URL.startsWith('PASTE')){ toast('API_URL belum ditetapkan dalam index.html.', true); return; }
+  const btn=$('#submit'); btn.disabled=true; btn.textContent='Menghantar...';
+  const order = { name:$('#name').value, phone:$('#phone').value, date:$('#date').value, product:product.value,
+    variant: isBiasa() ? allText() : 'Nisan (5 biji)',
+    qty: qtyVal(), address:$('#address').value, note:$('#note').value };
+  try{
+    const r = await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'create',order})});
+    const d = await r.json();
+    if(!d.ok) throw new Error(d.error||'Gagal');
+    $('#doneId').textContent = d.id;
+    $('#doneTotal').textContent = `Jumlah: RM${d.total.toFixed(2)}`;
+    $('#formbox').style.display='none'; $('#done').classList.add('on');
+    $('#tempah').scrollIntoView({behavior:'smooth'});
+    toast('Tempahan berjaya dihantar.');
+  }catch(err){
+    toast('Tempahan tidak dapat dihantar. Semak sambungan internet dan cuba lagi.', true);
+  }finally{ btn.disabled=false; btn.textContent='Hantar tempahan'; }
+});
+$('#again').onclick=()=>{ f.reset(); combos=[0,0,0]; qty.value=1; render(); $('#done').classList.remove('on'); $('#formbox').style.display=''; };
+</script>
+</body>
+</html>
